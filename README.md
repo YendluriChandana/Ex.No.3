@@ -1,137 +1,113 @@
-# Ex.No.3-Scenario-Based Report Development Utilizing Diverse Prompting Techniques for the the following Prompt Engineering types with examples - Straightforward Prompts - Tabular Format Prompting - Missing Word Prompting - Preceding Question Prompting.
+# Exno.3-Scenario-Based Report Development Utilizing Diverse Prompting Techniques
+### Aim: 
+To design an AI-powered chatbot that assists customers in resolving issues related to product troubleshooting, order tracking, and general inquiries. The chatbot should handle various customer queries efficiently while maintaining a conversational and user-friendly tone. In this experiment, we will employ different prompt patterns to guide the development process of the chatbot, ranging from basic task-oriented prompts to more complex, persona-driven prompts.
 
-### DATE:                                                                            
-### REGISTER NUMBER : 
-### Aim: To write the prompts for these following prompt types and evaluate that using any one method 1. Straightforward Prompts, 2. Tabular Format Prompting 3.Preceding Question Prompting and 4. Missing Word Prompting
+### Algorithm: 
+# 1. Direct Instruction Prompts
+# Objective: 
+Guide the chatbot to respond concisely to customer inquiries.
 
-### Explanation - Any one use case from Unit 5 and generate the report for that with the unit 2 Prompt type
-Procedure:
-1.	Straightforward Prompts:
-    - •	"Define photosynthesis in one sentence."
-    - 	"List three advantages of electric vehicles."
-
- 3.	Tabular Format Prompting:
-     •	"Compare and contrast AC and DC current in a table."
-     •	"Provide a table listing five programming languages, their paradigms, and one use case each."
-3. Preceding Question Prompting:
-    •	"Why is climate change a global concern? Explain how greenhouse gases contribute to global warming."
-    •	"How do vaccines work? Describe the process of immunization in simple terms."
-4. Missing Word Prompting:
-   •	"The capital of France is ____."
-  •	"In photosynthesis, plants absorb sunlight to produce ____."
-
-## OUTPUT:
-INPUT:
-
-Customer Query 1: My product is not turning on.
-
-Customer Query 2: Where is my order?
-
-Customer Query 3: What is your return policy?
-
-PROMPTS AND OUTPUTS:
-
-1. STRAIGHTFORWARD PROMPTING
-
-Prompt:
+# Prompt Pattern:
 ```
-Act as a customer support chatbot. Answer customer queries related to product troubleshooting, order tracking and general inquiries. Use simple English and a friendly tone.
+Prompt: "When a customer asks for the status of their order, reply with: 'Your order is currently being processed and will be delivered by [date].'"
 ```
-Customer Query: My product is not turning on.
-
-Output:
-
-I'm sorry you're facing this issue! Please check whether the product is properly connected to the power supply. Make sure the charging cable and power adapter are working. If the problem continues, please contact our support team for further assistance.
-
-2. TABULAR FORMAT PROMPTING
-
-Prompt:
+#  Interaction:
 ```
-Act as a customer support chatbot. Answer the following customer queries in tabular format. Include the customer query and the appropriate response.
+Customer: What is the status of my order?
+Chatbot: Your order is currently being processed and will be delivered by [date].
 ```
-Queries:
-
-My product is not turning on.
-
-Where is my order?
-
-What is your return policy?
-
-Output:
-
-Customer Query
-
-Chatbot Response
-
-Product is not turning on
-
-Check the power connection and charging cable.
-
-Where is my order?
-
-Please share your order ID to track your order.
-
-What is your return policy?
-
-Products can be returned according to the company's return policy.
-
-3. MISSING WORD PROMPTING
-
-Prompt:
+# 2. Contextual Prompting
+# Objective: 
+Incorporate specific context to provide detailed answers based on the user’s previous interaction.
+# Prompt Pattern:
 ```
-Act as a customer support chatbot. Complete the following sentences with suitable missing words.
-
-To track your order, enter your ______ ID.
-
-If your product is not working, check the ______ supply.
-
-To return a product, contact customer ______.
+Prompt: "If the customer previously mentioned that they haven’t received their order, say, 'I see that you mentioned your order hasn't arrived yet. Let me check the details for you and get back shortly.'"
 ```
-Output:
-
-To track your order, enter your ORDER ID.
-
-If your product is not working, check the POWER supply.
-
-To return a product, contact customer SUPPORT.
-
-4. PRECEDING QUESTION PROMPTING
-
-Prompt:
+# Example Interaction:
 ```
-Act as a customer support chatbot. Before providing a solution, ask relevant questions to understand the customer's problem.
-
-Customer Query: My product is not working.
-
-Ask questions about the product, the problem and when the issue started. Then provide a suitable solution.
+Customer: I haven't received my order yet.
+Chatbot: I see that you mentioned your order hasn't arrived yet. Let me check the details for you and get back shortly.
 ```
-Output:
+# 3. Persona-Based Prompting:
 
-Chatbot: I'm sorry you're experiencing this issue. May I know which product you are using?
+# Objective: 
+Design the chatbot to adopt a specific persona, making the interaction more engaging.
 
-Customer: I am using a Bluetooth speaker.
+# Prompt Pattern:
+```
+Prompt: "Pretend you are a friendly, helpful customer service representative. Use a conversational tone, such as 'Hey there! I’m here to help with any questions you might have. Let’s get your issue sorted!'"
+```
 
-Chatbot: When did the problem start?
+# Example Interaction:
+```
+Customer: I'm having trouble with my new product.
+Chatbot: Hey there! I’m here to help with any questions you might have. Let’s get your issue sorted! What seems to be the problem?
+```
+# 4. Few-Shot Prompting
+# Objective: 
+Teach the AI how to respond using a few examples, enabling it to generalize for similar situations.
 
-Customer: It stopped working today.
+# Prompt Pattern:
+```
+Prompt: "Here are some examples of how to handle technical questions:
+'My phone isn't charging.' → 'Have you tried using a different cable? If that doesn’t work, it may be an issue with the port.'
+'The screen is flickering.' → 'It sounds like a display issue. Have you tried restarting the device?'
+Now, respond to: 'My app keeps crashing.'"
+```
 
-Chatbot: Is the speaker charging properly?
+# Example Interaction:
+```
+Customer: My app keeps crashing.
+Chatbot: It sounds like the app is unstable. Have you tried closing all other apps running in the background? Sometimes that can free up resources. If the problem continues, you might want to try restarting your device or reinstalling the app.
+```
 
-Customer: No.
+# 5. Chain of Thought Prompting
+# Objective: 
+Use a step-by-step reasoning approach for resolving more complex or technical issues.
 
-Chatbot: Please try another charging cable and power adapter. If it still does not work, please contact our technical support team for assistance.
+# Prompt Pattern:
+```
+Prompt: "When a customer reports their laptop overheating, guide them through the following steps:
+Ask if they are using the laptop on a soft surface.
+Suggest moving the laptop to a flat, hard surface for better airflow.
+Ask if they’ve cleaned the vents recently.
+Recommend restarting the device to see if the issue persists.
+Now, solve: 'My laptop fan is making a loud noise.'"
+```
 
-RESULT:
+# Example Interaction:
+```
+Customer: My laptop fan is making a loud noise.
+Chatbot: I understand your laptop fan is making a loud noise. To help me figure out what's going on, could you tell me if you are currently using the laptop on a soft surface like a bed or a pillow? Also, have you had a chance to clean the vents recently? Sometimes dust buildup can cause the fan to work harder.
+```
 
-Thus, the four advanced prompt engineering techniques, namely Straightforward Prompting, Tabular Format Prompting, Missing Word Prompting and Preceding Question Prompting, were successfully implemented using an AI-powered customer support chatbot. The chatbot generated organized, relevant and user-friendly responses to customer queries.
+# 6. Instruction with Constraints
+# Objective: 
+Instruct the chatbot to provide assistance while adhering to specific constraints (e.g., response length or tone).
 
-### Conclusion 
+# Prompt Pattern:
+```
+Prompt: "Respond to order inquiries in no more than 50 words and avoid using technical jargon. For example, 'Your order is on the way and should arrive by [date]. Feel free to reach out if you need anything else.'"
+```
 
+# Example Interaction:
+```
+Customer: When will my order arrive?
+Chatbot: Your order is on the way and should arrive by [date]. Feel free to reach out if you need anything else.
+```
+# 7. Reflective Prompting
+# Objective: 
+Ensure that the chatbot reflects the user’s query back to them before providing a response, reducing misunderstandings.
 
-Result: The various types of Prompts are executed successfully with generated the report.
-
-
-
-
-# Result: Thus the Prompts were exected succcessfully.
+# Prompt Pattern:
+```
+Prompt: "When a customer asks for help, first reflect their question back to them. For example, if they ask 'How can I reset my password?' respond with 'You're asking how to reset your password, correct? Here’s how you can do it.'"
+```
+# Example Interaction:
+```
+Customer: How do I track my order?
+Chatbot: You're asking how to track your order, correct? You can usually find your tracking information in the shipping confirmation email we sent you. Alternatively, you can log in to your account on our website and view the order details there
+```
+# Result: 
+The various types of Prompts were executed successfully, demonstrating different techniques to guide the AI chatbot's responses for product troubleshooting, order tracking, and general inquiries. Each prompting method elicited a distinct behavior from the simulated chatbot, highlighting the importance of prompt engineering in shaping the AI's interaction style and the quality of its assistance.Thus, the Prompts were executed successfully.
 
